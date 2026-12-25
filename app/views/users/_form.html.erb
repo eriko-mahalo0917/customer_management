@@ -1,0 +1,26 @@
+<%# 利用者の入力欄 %>
+<%= form_with model: user do |form| %>
+  <%= render "shared/errors", record: user %>
+
+  <div>
+    <%= form.label :name %><br>
+    <%= form.text_field :name %>
+  </div>
+  <div>
+    <%= form.label :login_id %>（半角英数字4〜20文字）<br>
+    <%= form.text_field :login_id, autocomplete: "off" %>
+  </div>
+  <div>
+    <%= form.label :role %><br>
+    <%= form.select :role, role_options, prompt: "選択してください" %>
+  </div>
+  <div>
+    <%= form.label :password %>（8文字以上。英大文字、英小文字、数字をそれぞれ1文字以上）<br>
+    <%= form.password_field :password, autocomplete: "new-password" %>
+  </div>
+  <div>
+    <%= form.label :password_confirmation %><br>
+    <%= form.password_field :password_confirmation, autocomplete: "new-password" %>
+  </div>
+  <%= form.submit "保存する" %>
+<% end %>

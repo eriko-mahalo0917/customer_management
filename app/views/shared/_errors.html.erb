@@ -1,0 +1,8 @@
+<%# 入力エラーの一覧。record には、保存しようとしたデータを渡す %>
+<% if record.errors.any? %>
+  <ul style="color:red">
+    <% record.errors.full_messages.each do |message| %>
+      <li><%= message %></li>
+    <% end %>
+  </ul>
+<% end %>

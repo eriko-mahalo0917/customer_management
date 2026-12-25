@@ -30,4 +30,81 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to new_session_path
   end
+
+  test "登録画面が表示される" do
+    sign_in_as(users(:admin))
+
+    get new_user_path
+
+    assert_response :success
+    assert_select "h1", text: "利用者の登録"
+    # 権限の選択肢は「選択してください」と4つの権限
+    assert_select "select[name='user[role]'] option", count: 5
+  end
+
+  test "管理者は、利用者を登録できる" do
+    sign_in_as(users(:admin))
+
+    post users_path, params: { user: new_user_params }
+
+    assert_redirected_to users_path
+    assert_equal "利用者を登録しました", flash[:notice]
+    user = User.find_by!(login_id: "yamada01")
+    assert_equal "山田 花子", user.name
+    assert user.staff?
+    assert user.active?
+    assert user.authenticate("Password1")
+  end
+
+  test "入力に誤りがあると登録されず、登録画面にエラーが表示される" do
+    sign_in_as(users(:admin))
+
+    assert_no_difference "User.count" do
+      post users_path, params: { user: new_user_params.merge(name: "", login_id: "operator01") }
+    end
+
+    assert_response :unprocessable_content
+    assert_select "li", text: "氏名を入力してください"
+    assert_select "li", text: "ログインIDはすでに存在します"
+  end
+
+  test "確認用のパスワードが違うと登録されない" do
+    sign_in_as(users(:admin))
+
+    assert_no_difference "User.count" do
+      post users_path, params: { user: new_user_params.merge(password_confirmation: "Password2") }
+    end
+
+    assert_response :unprocessable_content
+    assert_select "li", text: "パスワード（確認）とパスワードの入力が一致しません"
+  end
+
+  test "一覧にない権限を送られても登録されない" do
+    sign_in_as(users(:admin))
+
+    assert_no_difference "User.count" do
+      post users_path, params: { user: new_user_params.merge(role: "unknown") }
+    end
+
+    assert_response :unprocessable_content
+  end
+
+  test "管理者以外は、登録画面を開けず、登録もできない" do
+    sign_in_as(users(:staff))
+
+    get new_user_path
+    assert_redirected_to root_path
+
+    assert_no_difference "User.count" do
+      post users_path, params: { user: new_user_params }
+    end
+    assert_redirected_to root_path
+  end
+
+  private
+    # 登録画面で入力する、正しい内容
+    def new_user_params
+      { name: "山田 花子", login_id: "yamada01", role: "staff",
+        password: "Password1", password_confirmation: "Password1" }
+    end
 end

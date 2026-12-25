@@ -1,5 +1,14 @@
 # 画面に表示する日本語
 ja:
+  # 項目の名前（入力欄とエラーメッセージに使う）
+  activerecord:
+    attributes:
+      user:
+        name: 氏名
+        login_id: ログインID
+        role: 権限
+        password: パスワード
+        password_confirmation: パスワード（確認）
   # 権限の名前
   roles:
     admin: 管理者
