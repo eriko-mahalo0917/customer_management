@@ -1,9 +1,15 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+# 最初の管理者を登録する。実行するコマンドは bin/rails db:seed
+# 氏名、ログインID、パスワードは環境変数で受け取り、このファイルには書かない
+
+name = ENV["ADMIN_NAME"]
+login_id = ENV["ADMIN_LOGIN_ID"]
+password = ENV["ADMIN_PASSWORD"]
+
+if User.admin.exists?
+  puts "管理者がすでにいるため、登録しませんでした"
+elsif name.blank? || login_id.blank? || password.blank?
+  puts "ADMIN_NAME、ADMIN_LOGIN_ID、ADMIN_PASSWORD のどれかが未設定のため、登録しませんでした"
+else
+  User.create!(name: name, login_id: login_id, password: password, role: :admin)
+  puts "最初の管理者を登録しました"
+end
