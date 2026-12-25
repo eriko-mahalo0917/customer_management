@@ -1,4 +1,9 @@
 class User < ApplicationRecord
+  # ログインIDに使える文字：半角の英小文字と数字だけ（大文字は、確認の前に小文字にそろえる）
+  LOGIN_ID_FORMAT = /\A[a-z0-9]+\z/
+  # パスワードに必要な文字：英小文字、英大文字、数字をそれぞれ1文字以上
+  PASSWORD_FORMAT = /\A(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])/
+
   has_secure_password
   has_many :sessions, dependent: :destroy
 
@@ -9,4 +14,16 @@ class User < ApplicationRecord
 
   # ログインIDは、前後の空白を取り、小文字にそろえる（大文字と小文字を区別しないため）
   normalizes :login_id, with: ->(login_id) { login_id.strip.downcase }
+
+  # 登録や更新の前に確かめるルール
+  validates :name, presence: true
+  validates :role, presence: true
+  validates :login_id, presence: true, uniqueness: true
+  validates :login_id, length: { in: 4..20 },
+                       format: { with: LOGIN_ID_FORMAT, message: "は半角英数字で入力してください" },
+                       allow_blank: true
+  # パスワードを入力したときだけ確かめる（編集で空欄なら、今のパスワードのまま）
+  validates :password, length: { minimum: 8 },
+                       format: { with: PASSWORD_FORMAT, message: "は英大文字、英小文字、数字をそれぞれ1文字以上含めてください" },
+                       allow_nil: true
 end
