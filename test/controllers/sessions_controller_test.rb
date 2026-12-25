@@ -12,6 +12,8 @@ class SessionsControllerTest < ActionDispatch::IntegrationTest
     assert_select "h1", text: "ログイン"
     assert_select "input[name=login_id]"
     assert_select "input[name=password]"
+    # パスワードは最初は隠れていて、横に表示ボタンがある
+    assert_select "input[type=password] + button[type=button]", text: "表示する", count: 1
   end
 
   test "正しいログインIDとパスワードでログインできる" do

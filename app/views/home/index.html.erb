@@ -1,5 +1,3 @@
 <h1>顧客管理システム</h1>
 
-<p><%= Current.user.name %> さんがログイン中です。</p>
-
-<%= button_to "ログアウト", session_path, method: :delete %>
+<p><%= Current.user.full_name %> さんがログイン中です。</p>

@@ -1,0 +1,26 @@
+<h1>利用者の一覧</h1>
+
+<p><%= link_to "利用者を登録する", new_user_path %></p>
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>氏名</th>
+      <th>ログインID</th>
+      <th>権限</th>
+      <th>状態</th>
+      <th>操作</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @users.each do |user| %>
+      <tr>
+        <td><%= user.full_name %></td>
+        <td><%= user.login_id %></td>
+        <td><%= t(user.role, scope: :roles) %></td>
+        <td><%= user.active? ? "有効" : "停止" %></td>
+        <td><%= link_to "編集", edit_user_path(user) %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

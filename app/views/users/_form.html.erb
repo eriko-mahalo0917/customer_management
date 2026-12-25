@@ -1,0 +1,41 @@
+<%# 利用者の入力欄 %>
+<%= form_with model: user do |form| %>
+  <%= render "shared/errors", record: user %>
+
+  <%# 姓と名は横に並べる %>
+  <div class="fields-row">
+    <div>
+      <%= form.label :last_name %><br>
+      <%= form.text_field :last_name %>
+    </div>
+    <div>
+      <%= form.label :first_name %><br>
+      <%= form.text_field :first_name %>
+    </div>
+  </div>
+  <div>
+    <%= form.label :login_id %>（半角英数字4〜20文字）<br>
+    <%= form.text_field :login_id, autocomplete: "off" %>
+  </div>
+  <%# 自分自身の権限と状態は変えられないので、欄を出さない %>
+  <% unless user == Current.user %>
+    <div>
+      <%= form.label :role %><br>
+      <%= form.select :role, role_options, prompt: "選択してください" %>
+    </div>
+    <% if user.persisted? %>
+      <div>
+        <%= form.label :active %><br>
+        <%= form.select :active, [ [ "有効", true ], [ "停止", false ] ] %>
+      </div>
+    <% end %>
+  <% end %>
+  <% if user.persisted? %>
+    <p>パスワードは、変えるときだけ入力してください。空欄なら今のままです。</p>
+  <% end %>
+  <%= render "shared/password_field", form: form, attribute: :password, label: "パスワード",
+             hint: "（8文字以上。英大文字、英小文字、数字をそれぞれ1文字以上）", options: { autocomplete: "new-password" } %>
+  <%= render "shared/password_field", form: form, attribute: :password_confirmation, label: "パスワード（確認）",
+             hint: "", options: { autocomplete: "new-password" } %>
+  <%= form.submit "保存する" %>
+<% end %>

@@ -1,0 +1,13 @@
+<h1>パスワードの変更</h1>
+
+<p>今のパスワードは、管理者が決めた仮のものです。自分だけが知っているパスワードに変えてください。</p>
+
+<%= form_with model: @user, url: password_path, method: :patch do |form| %>
+  <%= render "shared/errors", record: @user %>
+
+  <%= render "shared/password_field", form: form, attribute: :password, label: "新しいパスワード",
+             hint: "（8文字以上。英大文字、英小文字、数字をそれぞれ1文字以上）", options: { autocomplete: "new-password" } %>
+  <%= render "shared/password_field", form: form, attribute: :password_confirmation, label: "新しいパスワード（確認）",
+             hint: "", options: { autocomplete: "new-password" } %>
+  <%= form.submit "変更する" %>
+<% end %>

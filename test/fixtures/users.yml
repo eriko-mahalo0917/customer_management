@@ -2,21 +2,47 @@
 <% password_digest = BCrypt::Password.create("Password1") %>
 
 admin:
-  name: 管理 花子
+  last_name: 管理
+  first_name: 花子
   login_id: admin01
   password_digest: <%= password_digest %>
   role: admin
 
+staff:
+  last_name: 業務
+  first_name: 三郎
+  login_id: staff01
+  password_digest: <%= password_digest %>
+  role: staff
+
+accounting:
+  last_name: 経理
+  first_name: 良子
+  login_id: accounting01
+  password_digest: <%= password_digest %>
+  role: accounting
+
 operator:
-  name: 受付 太郎
+  last_name: 受付
+  first_name: 太郎
   login_id: operator01
   password_digest: <%= password_digest %>
   role: operator
 
 # 利用停止の利用者
 suspended:
-  name: 停止 次郎
+  last_name: 停止
+  first_name: 次郎
   login_id: suspended01
   password_digest: <%= password_digest %>
   role: operator
   active: false
+
+# 仮パスワードのままの利用者
+temporary:
+  last_name: 新人
+  first_name: 四郎
+  login_id: temporary01
+  password_digest: <%= password_digest %>
+  role: admin
+  password_change_required: true

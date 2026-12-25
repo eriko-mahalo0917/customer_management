@@ -8,3 +8,9 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+/* 入力欄を横に並べる（姓と名など） */
+.fields-row {
+  display: flex;
+  gap: 1rem;
+}
