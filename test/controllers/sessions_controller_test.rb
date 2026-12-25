@@ -8,8 +8,10 @@ class SessionsControllerTest < ActionDispatch::IntegrationTest
     get new_session_path
 
     assert_response :success
-    # ログインIDの入力欄がある
+    # 日本語の見出しと、2つの入力欄がある
+    assert_select "h1", text: "ログイン"
     assert_select "input[name=login_id]"
+    assert_select "input[name=password]"
   end
 
   test "正しいログインIDとパスワードでログインできる" do
@@ -41,6 +43,23 @@ class SessionsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to new_session_path
     assert_equal "ログインIDまたはパスワードが違います", flash[:alert]
     assert_equal 0, Session.count
+  end
+
+  test "利用停止の人は、正しいパスワードでもログインできない" do
+    post session_path, params: { login_id: "suspended01", password: "Password1" }
+
+    assert_redirected_to new_session_path
+    assert_equal "ログインIDまたはパスワードが違います", flash[:alert]
+    assert_equal 0, users(:suspended).sessions.count
+  end
+
+  test "ログイン前に別のページを開こうとしていても、ログイン後はトップページへ移る" do
+    # ログインせずに「/?page=2」を開こうとして、ログイン画面へ移される
+    get root_path(page: 2)
+
+    post session_path, params: { login_id: "operator01", password: "Password1" }
+
+    assert_redirected_to root_path
   end
 
   test "ログアウトするとログイン画面へ移り、ログインの記録が消える" do

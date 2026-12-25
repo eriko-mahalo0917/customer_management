@@ -12,3 +12,11 @@ operator:
   login_id: operator01
   password_digest: <%= password_digest %>
   role: operator
+
+# 利用停止の利用者
+suspended:
+  name: 停止 次郎
+  login_id: suspended01
+  password_digest: <%= password_digest %>
+  role: operator
+  active: false
