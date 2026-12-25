@@ -28,7 +28,7 @@ class UsersController < ApplicationController
   private
     # 画面から受け取ってよい項目だけを取り出す
     def user_params
-      params.expect(user: [ :name, :login_id, :role, :password, :password_confirmation ])
+      params.expect(user: [ :last_name, :first_name, :login_id, :role, :password, :password_confirmation ])
     end
 
     def require_user_management

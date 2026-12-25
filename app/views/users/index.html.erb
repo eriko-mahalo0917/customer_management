@@ -14,7 +14,7 @@
   <tbody>
     <% @users.each do |user| %>
       <tr>
-        <td><%= user.name %></td>
+        <td><%= user.full_name %></td>
         <td><%= user.login_id %></td>
         <td><%= t(user.role, scope: :roles) %></td>
         <td><%= user.active? ? "有効" : "停止" %></td>

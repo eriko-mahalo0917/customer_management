@@ -19,7 +19,7 @@ class User < ApplicationRecord
   normalizes :login_id, with: ->(login_id) { login_id.strip.downcase }
 
   # 登録や更新の前に確かめるルール
-  validates :name, presence: true
+  validates :last_name, :first_name, presence: true, length: { maximum: 25 }
   validates :role, presence: true
   validates :login_id, presence: true, uniqueness: true
   validates :login_id, length: { in: 4..20 },
@@ -29,4 +29,9 @@ class User < ApplicationRecord
   validates :password, length: { minimum: 8 },
                        format: { with: PASSWORD_FORMAT, message: "は英大文字、英小文字、数字をそれぞれ1文字以上含めてください" },
                        allow_nil: true
+
+  # 画面に表示する氏名（例：山田 花子）
+  def full_name
+    "#{last_name} #{first_name}"
+  end
 end

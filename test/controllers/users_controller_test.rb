@@ -50,7 +50,7 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to users_path
     assert_equal "利用者を登録しました", flash[:notice]
     user = User.find_by!(login_id: "yamada01")
-    assert_equal "山田 花子", user.name
+    assert_equal "山田 花子", user.full_name
     assert user.staff?
     assert user.active?
     assert user.authenticate("Password1")
@@ -60,11 +60,11 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     sign_in_as(users(:admin))
 
     assert_no_difference "User.count" do
-      post users_path, params: { user: new_user_params.merge(name: "", login_id: "operator01") }
+      post users_path, params: { user: new_user_params.merge(last_name: "", login_id: "operator01") }
     end
 
     assert_response :unprocessable_content
-    assert_select "li", text: "氏名を入力してください"
+    assert_select "li", text: "姓を入力してください"
     assert_select "li", text: "ログインIDはすでに存在します"
   end
 
@@ -104,7 +104,7 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
   private
     # 登録画面で入力する、正しい内容
     def new_user_params
-      { name: "山田 花子", login_id: "yamada01", role: "staff",
+      { last_name: "山田", first_name: "花子", login_id: "yamada01", role: "staff",
         password: "Password1", password_confirmation: "Password1" }
     end
 end

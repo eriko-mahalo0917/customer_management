@@ -3,17 +3,38 @@ require "test_helper"
 class UserTest < ActiveSupport::TestCase
   # 正しい内容の利用者を用意し、テストごとに1か所だけ変えて確かめる
   setup do
-    @user = User.new(name: "山田 花子", login_id: "yamada01", password: "Password1", role: :staff)
+    @user = User.new(last_name: "山田", first_name: "花子", login_id: "yamada01", password: "Password1", role: :staff)
   end
 
   test "正しい内容なら登録できる" do
     assert @user.valid?
   end
 
-  test "氏名が空欄なら登録できない" do
-    @user.name = ""
+  test "姓が空欄なら登録できない" do
+    @user.last_name = ""
 
-    assert_invalid :name
+    assert_invalid :last_name
+  end
+
+  test "名が空欄なら登録できない" do
+    @user.first_name = ""
+
+    assert_invalid :first_name
+  end
+
+  test "姓と名は、それぞれ25文字まで" do
+    @user.last_name = "あ" * 25
+    @user.first_name = "あ" * 25
+    assert @user.valid?
+
+    @user.last_name = "あ" * 26
+    @user.first_name = "あ" * 26
+    assert_invalid :last_name
+    assert_invalid :first_name
+  end
+
+  test "氏名は、姓と名を空白でつなげたもの" do
+    assert_equal "山田 花子", @user.full_name
   end
 
   test "権限を選んでいなければ登録できない" do
@@ -71,7 +92,7 @@ class UserTest < ActiveSupport::TestCase
   end
 
   test "登録済みの利用者は、パスワードを入力しなくても更新できる" do
-    assert users(:operator).update(name: "受付 三郎", password: "")
+    assert users(:operator).update(last_name: "山田", password: "")
     assert users(:operator).reload.authenticate("Password1")
   end
 
