@@ -27,9 +27,12 @@
     <%# メニュー（ログイン中だけ表示する） %>
     <% if authenticated? %>
       <nav>
-        <%= link_to "トップページ", root_path %>
-        <% if Current.user.can_manage_users? %>
-          <%= link_to "利用者の管理", users_path %>
+        <%# 仮パスワードの間は、ほかの画面へのリンクを出さない %>
+        <% unless Current.user.password_change_required? %>
+          <%= link_to "トップページ", root_path %>
+          <% if Current.user.can_manage_users? %>
+            <%= link_to "利用者の管理", users_path %>
+          <% end %>
         <% end %>
         <%= button_to "ログアウト", session_path, method: :delete %>
       </nav>

@@ -14,6 +14,8 @@ class SeedsTest < ActiveSupport::TestCase
     assert user.admin?
     assert user.active?
     assert user.authenticate("Password1")
+    # 本人が決めたパスワードなので、変更は必要ない
+    assert_not user.password_change_required?
   end
 
   test "環境変数が1つでも未設定なら、何も登録しない" do

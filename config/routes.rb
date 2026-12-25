@@ -2,6 +2,9 @@ Rails.application.routes.draw do
   # ログイン画面の表示、ログイン、ログアウト
   resource :session, only: %i[ new create destroy ]
 
+  # 仮パスワードの変更
+  resource :password, only: %i[ edit update ]
+
   # 利用者の管理（管理者だけ）
   resources :users, only: %i[ index new create ]
 

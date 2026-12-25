@@ -34,4 +34,29 @@ class User < ApplicationRecord
   def full_name
     "#{last_name} #{first_name}"
   end
+
+  # 仮パスワードを、本人が決めたパスワードに変える。変えられたら true を返す
+  # current_session：今のログイン。これ以外のログインは終了させる
+  def change_temporary_password(new_password:, confirmation:, current_session:)
+    if new_password.blank?
+      errors.add(:password, :blank)
+      return false
+    end
+
+    if authenticate(new_password)
+      errors.add(:password, "は仮パスワードと違うものにしてください")
+      return false
+    end
+
+    self.password = new_password
+    self.password_confirmation = confirmation
+    return false unless valid?
+
+    # 保存とログインの終了は、必ず両方行う（途中で失敗したら、両方取り消す）
+    transaction do
+      update!(password_change_required: false)
+      sessions.where.not(id: current_session.id).destroy_all
+    end
+    true
+  end
 end

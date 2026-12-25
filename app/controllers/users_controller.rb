@@ -16,6 +16,8 @@ class UsersController < ApplicationController
   # 登録
   def create
     @user = User.new(user_params)
+    # 管理者が決めたパスワードなので、最初のログインで本人に変えてもらう
+    @user.password_change_required = true
 
     if @user.save
       redirect_to users_path, notice: "利用者を登録しました"

@@ -54,6 +54,8 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     assert user.staff?
     assert user.active?
     assert user.authenticate("Password1")
+    # 管理者が決めたパスワードなので、本人の変更が必要になる
+    assert user.password_change_required?
   end
 
   test "入力に誤りがあると登録されず、登録画面にエラーが表示される" do

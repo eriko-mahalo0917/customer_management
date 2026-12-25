@@ -37,3 +37,12 @@ suspended:
   password_digest: <%= password_digest %>
   role: operator
   active: false
+
+# 仮パスワードのままの利用者
+temporary:
+  last_name: 新人
+  first_name: 四郎
+  login_id: temporary01
+  password_digest: <%= password_digest %>
+  role: admin
+  password_change_required: true
