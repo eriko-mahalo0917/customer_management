@@ -56,6 +56,16 @@ class UsersEditTest < ActionDispatch::IntegrationTest
     assert_equal 0, @operator.sessions.count
   end
 
+  test "確認用のパスワードだけを入力すると、エラーになり更新されない" do
+    update_user @operator, last_name: "変更", password: "", password_confirmation: "NewPassword1"
+
+    assert_response :unprocessable_content
+    assert_select "li", text: "パスワードを入力してください", count: 1
+    @operator.reload
+    assert_equal "受付", @operator.last_name
+    assert @operator.authenticate("Password1")
+  end
+
   test "入力に誤りがあると更新されず、ログイン状態も変わらない" do
     update_user @operator, last_name: "", password: "NewPassword1", password_confirmation: "NewPassword1"
 

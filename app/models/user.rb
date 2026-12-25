@@ -30,6 +30,8 @@ class User < ApplicationRecord
   validates :password, length: { minimum: 8 },
                        format: { with: PASSWORD_FORMAT, message: "は英大文字、英小文字、数字をそれぞれ1文字以上含めてください" },
                        allow_nil: true
+  # 編集で、確認用のパスワードだけが入力されていないかを確かめる
+  validate :password_entered_with_confirmation, on: :update
 
   # 画面に表示する氏名（例：山田 花子）
   def full_name
@@ -69,4 +71,10 @@ class User < ApplicationRecord
     end
     true
   end
+
+  private
+    # 確認用だけが入力されていたら、パスワードの欄にエラーを付ける
+    def password_entered_with_confirmation
+      errors.add(:password, :blank) if password.blank? && password_confirmation.present?
+    end
 end
