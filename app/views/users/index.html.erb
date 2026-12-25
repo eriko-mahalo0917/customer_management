@@ -9,6 +9,7 @@
       <th>ログインID</th>
       <th>権限</th>
       <th>状態</th>
+      <th>操作</th>
     </tr>
   </thead>
   <tbody>
@@ -18,6 +19,7 @@
         <td><%= user.login_id %></td>
         <td><%= t(user.role, scope: :roles) %></td>
         <td><%= user.active? ? "有効" : "停止" %></td>
+        <td><%= link_to "編集", edit_user_path(user) %></td>
       </tr>
     <% end %>
   </tbody>

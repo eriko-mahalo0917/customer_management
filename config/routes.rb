@@ -6,7 +6,7 @@ Rails.application.routes.draw do
   resource :password, only: %i[ edit update ]
 
   # 利用者の管理（管理者だけ）
-  resources :users, only: %i[ index new create ]
+  resources :users, only: %i[ index new create edit update ]
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

@@ -21,6 +21,7 @@ class User < ApplicationRecord
   # 登録や更新の前に確かめるルール
   validates :last_name, :first_name, presence: true, length: { maximum: 25 }
   validates :role, presence: true
+  validates :active, inclusion: { in: [ true, false ] }
   validates :login_id, presence: true, uniqueness: true
   validates :login_id, length: { in: 4..20 },
                        format: { with: LOGIN_ID_FORMAT, message: "は半角英数字で入力してください" },
@@ -33,6 +34,15 @@ class User < ApplicationRecord
   # 画面に表示する氏名（例：山田 花子）
   def full_name
     "#{last_name} #{first_name}"
+  end
+
+  # 変更を保存する。パスワードを変えた場合と利用停止にした場合は、ログイン中の状態を終了させる
+  def save_and_end_sessions
+    transaction do
+      saved = save
+      sessions.destroy_all if saved && (saved_change_to_password_digest? || !active?)
+      saved
+    end
   end
 
   # 仮パスワードを、本人が決めたパスワードに変える。変えられたら true を返す

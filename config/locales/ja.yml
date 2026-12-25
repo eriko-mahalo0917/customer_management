@@ -8,6 +8,7 @@ ja:
         first_name: 名
         login_id: ログインID
         role: 権限
+        active: 状態
         password: パスワード
         password_confirmation: パスワード（確認）
   # 権限の名前
