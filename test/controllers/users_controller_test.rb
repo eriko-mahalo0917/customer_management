@@ -40,6 +40,8 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     assert_select "h1", text: "利用者の登録"
     # 権限の選択肢は「選択してください」と4つの権限
     assert_select "select[name='user[role]'] option", count: 5
+    # パスワードと確認用の、それぞれに表示ボタンがある
+    assert_select "input[type=password] + button[type=button]", text: "表示する", count: 2
   end
 
   test "管理者は、利用者を登録できる" do

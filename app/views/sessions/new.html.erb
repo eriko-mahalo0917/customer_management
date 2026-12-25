@@ -5,9 +5,7 @@
     <%= form.label :login_id, "ログインID" %><br>
     <%= form.text_field :login_id, required: true, autofocus: true, autocomplete: "username" %>
   </div>
-  <div>
-    <%= form.label :password, "パスワード" %><br>
-    <%= form.password_field :password, required: true, autocomplete: "current-password", maxlength: 72, size: 20 %>
-  </div>
+  <%= render "shared/password_field", form: form, attribute: :password, label: "パスワード",
+             hint: "", options: { required: true, autocomplete: "current-password", maxlength: 72 } %>
   <%= form.submit "ログイン" %>
 <% end %>

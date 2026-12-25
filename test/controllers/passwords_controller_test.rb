@@ -29,6 +29,7 @@ class PasswordsControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "h1", text: "パスワードの変更"
+    assert_select "input[type=password] + button[type=button]", text: "表示する", count: 2
     assert_select "nav a", count: 0
     assert_select "nav button", text: "ログアウト"
   end

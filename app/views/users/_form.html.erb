@@ -21,13 +21,9 @@
     <%= form.label :role %><br>
     <%= form.select :role, role_options, prompt: "選択してください" %>
   </div>
-  <div>
-    <%= form.label :password %>（8文字以上。英大文字、英小文字、数字をそれぞれ1文字以上）<br>
-    <%= form.password_field :password, autocomplete: "new-password" %>
-  </div>
-  <div>
-    <%= form.label :password_confirmation %><br>
-    <%= form.password_field :password_confirmation, autocomplete: "new-password" %>
-  </div>
+  <%= render "shared/password_field", form: form, attribute: :password, label: "パスワード",
+             hint: "（8文字以上。英大文字、英小文字、数字をそれぞれ1文字以上）", options: { autocomplete: "new-password" } %>
+  <%= render "shared/password_field", form: form, attribute: :password_confirmation, label: "パスワード（確認）",
+             hint: "", options: { autocomplete: "new-password" } %>
   <%= form.submit "保存する" %>
 <% end %>
