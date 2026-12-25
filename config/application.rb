@@ -21,7 +21,12 @@ module CustomerManagement
     # These settings can be overridden in specific environments using the files
     # in config/environments, which are processed later.
     #
-    # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
+
+    # 画面に表示する言葉を日本語にする
+    config.i18n.default_locale = :ja
+
+    # 画面に表示する時刻を日本時間にする（データベースには世界標準時のUTCで保存される）
+    config.time_zone = "Tokyo"
   end
 end

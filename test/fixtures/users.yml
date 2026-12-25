@@ -1,0 +1,22 @@
+# テストで使う架空の利用者。テストを動かすたびに、テスト用のデータベースに登録される
+<% password_digest = BCrypt::Password.create("Password1") %>
+
+admin:
+  name: 管理 花子
+  login_id: admin01
+  password_digest: <%= password_digest %>
+  role: admin
+
+operator:
+  name: 受付 太郎
+  login_id: operator01
+  password_digest: <%= password_digest %>
+  role: operator
+
+# 利用停止の利用者
+suspended:
+  name: 停止 次郎
+  login_id: suspended01
+  password_digest: <%= password_digest %>
+  role: operator
+  active: false
