@@ -7,6 +7,18 @@ admin:
   password_digest: <%= password_digest %>
   role: admin
 
+staff:
+  name: 業務 三郎
+  login_id: staff01
+  password_digest: <%= password_digest %>
+  role: staff
+
+accounting:
+  name: 経理 良子
+  login_id: accounting01
+  password_digest: <%= password_digest %>
+  role: accounting
+
 operator:
   name: 受付 太郎
   login_id: operator01

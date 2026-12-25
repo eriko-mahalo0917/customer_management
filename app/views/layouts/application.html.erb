@@ -24,6 +24,21 @@
   </head>
 
   <body>
+    <%# メニュー（ログイン中だけ表示する） %>
+    <% if authenticated? %>
+      <nav>
+        <%= link_to "トップページ", root_path %>
+        <% if Current.user.can_manage_users? %>
+          <%= link_to "利用者の管理", users_path %>
+        <% end %>
+        <%= button_to "ログアウト", session_path, method: :delete %>
+      </nav>
+    <% end %>
+
+    <%# 操作の結果のメッセージ %>
+    <%= tag.p(flash[:alert], style: "color:red") if flash[:alert] %>
+    <%= tag.p(flash[:notice], style: "color:green") if flash[:notice] %>
+
     <%= yield %>
   </body>
 </html>

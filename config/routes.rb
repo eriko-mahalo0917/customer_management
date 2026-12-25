@@ -2,6 +2,9 @@ Rails.application.routes.draw do
   # ログイン画面の表示、ログイン、ログアウト
   resource :session, only: %i[ new create destroy ]
 
+  # 利用者の管理（管理者だけ）
+  resources :users, only: %i[ index ]
+
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

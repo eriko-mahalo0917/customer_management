@@ -1,8 +1,11 @@
 class User < ApplicationRecord
+  # 権限の判定（app/models/concerns/permissions.rb）を使えるようにする
+  include Permissions
+
   # ログインIDに使える文字：半角の英小文字と数字だけ（大文字は、確認の前に小文字にそろえる）
   LOGIN_ID_FORMAT = /\A[a-z0-9]+\z/
   # パスワードに必要な文字：英小文字、英大文字、数字をそれぞれ1文字以上
-  PASSWORD_FORMAT = /\A(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])/
+  PASSWORD_FORMAT = /\A(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).*\z/
 
   has_secure_password
   has_many :sessions, dependent: :destroy

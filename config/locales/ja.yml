@@ -1,0 +1,8 @@
+# 画面に表示する日本語
+ja:
+  # 権限の名前
+  roles:
+    admin: 管理者
+    staff: 業務担当
+    accounting: 経理
+    operator: オペレーター
